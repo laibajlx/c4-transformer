@@ -240,6 +240,7 @@ class TransformerEncoderBlock(nn.Module):
              x_with_mha + self.dropout2(ffn_output)
         )
 
+        return block_output
 
 #Part 4: Transformer Decoder Block
 class TransformerDecoderBlock(nn.Module):
