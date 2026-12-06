@@ -174,7 +174,7 @@ class MultiHeadAttention(nn.Module):
         
         # 5. Final Linear Layer (W_o)
         # TODO: Implement this
-        output = None
+        output = self.W_o(context_vector)
         
         return output
 
