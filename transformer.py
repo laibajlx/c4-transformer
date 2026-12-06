@@ -216,8 +216,8 @@ class TransformerEncoderBlock(nn.Module):
         self.ffn = PositionwiseFeedForward(d_model, d_ff, dropout)
         self.layernorm1 = nn.LayerNorm(d_model)
         self.layernorm2 = nn.LayerNorm(d_model)
-        self.dropout1 = None
-        self.dropout2 = None
+        self.dropout1 = nn.Dropout(dropout)
+        self.dropout2 = nn.Dropout(dropout)
 
     def forward(self, x, mask=None):
         """
