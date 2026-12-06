@@ -116,10 +116,10 @@ class MultiHeadAttention(nn.Module):
         
         # TODO: Initialize weight matrices (Linear layers)
         # We need W_q, W_k, W_v, and W_o
-        self.W_q = None
-        self.W_k = None
-        self.W_v = None
-        self.W_o = None
+        self.W_q = nn.Linear(d_model, d_model, bias=False)
+        self.W_k = nn.Linear(d_model, d_model, bias=False)
+        self.W_v = nn.Linear(d_model, d_model, bias=False)
+        self.W_o = nn.Linear(d_model, d_model, bias=False)
         
     def split_heads(self, x):
         """
