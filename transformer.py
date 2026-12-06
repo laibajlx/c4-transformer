@@ -297,10 +297,10 @@ class TransformerDecoderBlock(nn.Module):
         
         # 3. FFN + "Add & Norm"
         # TODO: Implement this
-        ffn_output = None
-        block_output = None
-        
-        return block_output
+        ffn_output = self.ffn(x_with_cross)
+        block_output =  self.layernorm3(
+            x_with_cross + self.dropout3(ffn_output)
+        )
 
 class Transformer(nn.Module):
     def __init__(self, src_vocab_size, tgt_vocab_size, d_model, num_heads, num_layers, d_ff, max_seq_len, dropout):
