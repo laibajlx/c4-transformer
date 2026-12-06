@@ -190,7 +190,12 @@ class PositionwiseFeedForward(nn.Module):
 
     def forward(self, x):
         # TODO: Implement the forward pass
-        pass
+        x = self.linear1(x)
+        x = F.relu(x)
+        x = self.dropout(x)
+        x = self.linear2(x)
+        
+        return x
 
 def create_causal_mask(seq_len):
     """
