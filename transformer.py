@@ -284,8 +284,16 @@ class TransformerDecoderBlock(nn.Module):
         #    Q = from the decoder (x_with_mha)
         #    K, V = from the encoder (encoder_output)
         # TODO: Implement this
-        cross_output = None
-        x_with_cross = None
+        cross_output = self.cross_mha(
+            x_with_mha,
+            encoder_output,
+            encoder_output,
+            src_padding_mask
+        )
+        
+        x_with_cross = self.layernorm2(
+             x_with_mha + self.dropout2(cross_output)
+        )
         
         # 3. FFN + "Add & Norm"
         # TODO: Implement this
