@@ -26,7 +26,13 @@ class TokenAndPositionalEmbedding(nn.Module):
         #    We create a fixed 'pe' matrix based on the positional encoding formula
         #    Shape is ( max_seq_len, d_model)
         # TODO: Build the local 'pe' matrix (the provided line below registers it as self.pe)
-        
+        pe = torch.zeros(max_seq_len, d_model)
+        position = torch.arange(max_seq_len).unsqueeze(1)
+        div_term = torch.exp(
+            torch.arange(0, d_model, 2) * (-math.log(10000.0) / d_model)
+            )
+        pe[:, 0::2] = torch.sin(position * div_term)
+        pe[:, 1::2] = torch.cos(position * div_term)
 
         # We 'register_buffer' so 'pe' is part of the model's state,
         # but not a trainable parameter.
