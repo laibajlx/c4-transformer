@@ -303,6 +303,8 @@ class TransformerDecoderBlock(nn.Module):
             x_with_cross + self.dropout3(ffn_output)
         )
 
+        return block_output
+        
 class Transformer(nn.Module):
     def __init__(self, src_vocab_size, tgt_vocab_size, d_model, num_heads, num_layers, d_ff, max_seq_len, dropout):
         super(Transformer, self).__init__()
