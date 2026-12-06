@@ -194,7 +194,7 @@ class PositionwiseFeedForward(nn.Module):
         x = F.relu(x)
         x = self.dropout(x)
         x = self.linear2(x)
-        
+
         return x
 
 def create_causal_mask(seq_len):
@@ -212,7 +212,7 @@ class TransformerEncoderBlock(nn.Module):
         super(TransformerEncoderBlock, self).__init__()
         
         # TODO: Initialize MHA, FFN, LayerNorms, and Dropouts
-        self.mha = None
+        self.mha = MultiHeadAttention(d_model, num_heads)
         self.ffn = None
         self.layernorm1 = None
         self.layernorm2 = None
