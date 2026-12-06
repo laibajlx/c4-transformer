@@ -20,14 +20,13 @@ class TokenAndPositionalEmbedding(nn.Module):
         #    This is the lookup table 
         #    nn.Embedding is the PyTorch layer for this.
         # TODO: Initialize self.token_embed
-        self.token_embed = None
-        
+        self.token_embed = nn.Embedding(vocab_size, d_model)
+
         # 2. Positional Encoding 
         #    We create a fixed 'pe' matrix based on the positional encoding formula
         #    Shape is ( max_seq_len, d_model)
         # TODO: Build the local 'pe' matrix (the provided line below registers it as self.pe)
-        pe = None  # Replace this with your implementation
-
+        
 
         # We 'register_buffer' so 'pe' is part of the model's state,
         # but not a trainable parameter.
