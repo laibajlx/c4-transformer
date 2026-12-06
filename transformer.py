@@ -128,7 +128,8 @@ class MultiHeadAttention(nn.Module):
         """
         batch_size, seq_len, _ = x.size()
         # TODO: Implement this reshape and transpose
-        pass
+        px = x.reshape(batch_size, seq_len, self.num_heads, self.d_k)
+        return x.transpose(1, 2)
         
     def forward(self, x_q, x_k, x_v, mask=None):
         """
