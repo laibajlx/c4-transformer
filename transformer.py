@@ -214,8 +214,8 @@ class TransformerEncoderBlock(nn.Module):
         # TODO: Initialize MHA, FFN, LayerNorms, and Dropouts
         self.mha = MultiHeadAttention(d_model, num_heads)
         self.ffn = PositionwiseFeedForward(d_model, d_ff, dropout)
-        self.layernorm1 = None
-        self.layernorm2 = None
+        self.layernorm1 = nn.LayerNorm(d_model)
+        self.layernorm2 = nn.LayerNorm(d_model)
         self.dropout1 = None
         self.dropout2 = None
 
