@@ -235,7 +235,7 @@ class TransformerEncoderBlock(nn.Module):
         # 2. FFN + "Add & Norm"
         # TODO: Implement this
         ffn_output = self.ffn(x_with_mha)
-        
+
         block_output = self.layernorm2(
              x_with_mha + self.dropout2(ffn_output)
         )
@@ -249,15 +249,15 @@ class TransformerDecoderBlock(nn.Module):
         
         # TODO: Initialize Masked MHA, Cross-MHA, FFN, LayerNorms, Dropouts
         # Note: You need *two* MHA modules and *three* LayerNorms
-        self.masked_mha = None
-        self.cross_mha = None
-        self.ffn = None
-        self.layernorm1 = None
-        self.layernorm2 = None
-        self.layernorm3 = None
-        self.dropout1 = None
-        self.dropout2 = None
-        self.dropout3 = None
+        self.masked_mha = MultiHeadAttention(d_model, num_heads)
+        self.cross_mha = MultiHeadAttention(d_model, num_heads)
+        self.ffn = PositionwiseFeedForward(d_model, d_ff, dropout)
+        self.layernorm1 = nn.LayerNorm(d_model)
+        self.layernorm2 = nn.LayerNorm(d_model)
+        self.layernorm3 = nn.LayerNorm(d_model)
+        self.dropout1 = nn.Dropout(dropout)
+        self.dropout2 = nn.Dropout(dropout)
+        self.dropout3 = nn.Dropout(dropout)
 
     def forward(self, x, encoder_output, causal_mask, src_padding_mask=None):
         """
