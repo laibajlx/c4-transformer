@@ -160,11 +160,17 @@ class MultiHeadAttention(nn.Module):
         # 3. Attention
         # TODO: Call scaled_dot_product_attention
         context_vector, _ = scaled_dot_product_attention(Q, K, V, mask)
-                
+
         # 4. Combine Heads
         #    a. Reverse the 'split_heads' operation (.transpose and .contiguous)
         # TODO: Implement this (get shape and .view)
-        context_vector = None
+        batch_size, _, seq_len_q, _ = context_vector.size()
+        
+        context_vector = context_vector.transpose(1, 2).contiguous()
+        
+        context_vector = context_vector.view(
+            batch_size, seq_len_q, self.d_model
+        )
         
         # 5. Final Linear Layer (W_o)
         # TODO: Implement this
