@@ -159,8 +159,8 @@ class MultiHeadAttention(nn.Module):
         
         # 3. Attention
         # TODO: Call scaled_dot_product_attention
-        context_vector, _ = None, None
-        
+        context_vector, _ = scaled_dot_product_attention(Q, K, V, mask)
+                
         # 4. Combine Heads
         #    a. Reverse the 'split_heads' operation (.transpose and .contiguous)
         # TODO: Implement this (get shape and .view)
