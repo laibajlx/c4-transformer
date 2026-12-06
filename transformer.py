@@ -234,10 +234,11 @@ class TransformerEncoderBlock(nn.Module):
         
         # 2. FFN + "Add & Norm"
         # TODO: Implement this
-        ffn_output = None
-        block_output = None
+        ffn_output = self.ffn(x_with_mha)
         
-        return block_output
+        block_output = self.layernorm2(
+             x_with_mha + self.dropout2(ffn_output)
+        )
 
 
 #Part 4: Transformer Decoder Block
