@@ -153,7 +153,9 @@ class MultiHeadAttention(nn.Module):
         
         # 2. Split Heads
         # TODO: Implement this
-        Q, K, V = None, None, None
+        Q = self.split_heads(Q)
+        K = self.split_heads(K)
+        V = self.split_heads(V)
         
         # 3. Attention
         # TODO: Call scaled_dot_product_attention
