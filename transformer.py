@@ -275,8 +275,10 @@ class TransformerDecoderBlock(nn.Module):
         # 1. Masked Self-Attention + "Add & Norm"
         #    Q, K, V are all 'x'. Apply the 'causal_mask'.
         # TODO: Implement this
-        mha_output = None
-        x_with_mha = None
+        mha_output = self.masked_mha(x, x, x, causal_mask)
+        x_with_mha = self.layernorm1(
+            x + self.dropout1(mha_output)
+        )
         
         # 2. Cross-Attention + "Add & Norm"
         #    Q = from the decoder (x_with_mha)
