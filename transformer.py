@@ -184,9 +184,9 @@ class PositionwiseFeedForward(nn.Module):
     def __init__(self, d_model, d_ff, dropout=0.1):
         super(PositionwiseFeedForward, self).__init__()
         # TODO: Initialize the two Linear layers and dropout
-        self.linear1 = None
-        self.linear2 = None
-        self.dropout = None
+        self.linear1 = nn.Linear(d_model, d_ff)
+        self.linear2 = nn.Linear(d_ff, d_model)
+        self.dropout = nn.Dropout(dropout)
 
     def forward(self, x):
         # TODO: Implement the forward pass
