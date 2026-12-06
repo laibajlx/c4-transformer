@@ -87,7 +87,19 @@ def scaled_dot_product_attention(Q, K, V, mask=None):
     # 5. Apply softmax to get weights
     # 6. Compute context vector (weights @ V, a matrix product)
     pass
-
+    d_k = Q.size(-1)
+    
+    scores = torch.matmul(Q, K.transpose(-2, -1))
+    scores = scores / math.sqrt(d_k)
+    
+    if mask is not None:
+        scores = scores.masked_fill(mask == 0, float('-inf'))
+    
+    attention_weights = torch.softmax(scores, dim=-1)
+    
+    context_vector = torch.matmul(attention_weights, V)
+    
+    return context_vector, attention_weights
 
 class MultiHeadAttention(nn.Module):
     """
