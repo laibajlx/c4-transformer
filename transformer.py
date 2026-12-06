@@ -229,8 +229,8 @@ class TransformerEncoderBlock(nn.Module):
         # 1. MHA + "Add & Norm"
         #    Remember: For self-attention, Q, K, and V all come from 'x'
         # TODO: Implement this
-        mha_output = None
-        x_with_mha = None
+        mha_output = self.mha(x, x, x, mask)
+        x_with_mha = self.layernorm1(x + self.dropout1(mha_output))
         
         # 2. FFN + "Add & Norm"
         # TODO: Implement this
