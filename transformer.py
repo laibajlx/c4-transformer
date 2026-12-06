@@ -147,7 +147,9 @@ class MultiHeadAttention(nn.Module):
         
         # 1. Project: Create Q, K, V from their respective inputs
         # TODO: Implement this
-        Q, K, V = None, None, None
+        Q = self.W_q(x_q)
+        K = self.W_k(x_k)
+        V = self.W_v(x_v)
         
         # 2. Split Heads
         # TODO: Implement this
